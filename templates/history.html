@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email History - AI Email Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>&#9993; AI Email</h2>
+                <small>User Panel</small>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard"><span class="nav-icon">&#127968;</span> Dashboard</a>
+                <a href="/analyze"><span class="nav-icon">&#128269;</span> Analyze Email</a>
+                <a href="/history" class="active"><span class="nav-icon">&#128196;</span> Email History</a>
+                <a href="/profile"><span class="nav-icon">&#128100;</span> Profile</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/logout"><span class="nav-icon">&#128682;</span> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <button class="menu-toggle">&#9776;</button>
+                <h2>Email History</h2>
+                <div class="user-info">
+                    <span>{{ user.full_name }}</span>
+                    <div class="avatar">{{ user.full_name[0] | upper }}</div>
+                </div>
+            </div>
+
+            <div class="content fade-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>All Analyzed Emails ({{ emails | length }})</h3>
+                        <a href="/analyze" class="btn btn-primary btn-sm">+ New Analysis</a>
+                    </div>
+                    <div class="card-body">
+                        {% if emails %}
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Sender</th>
+                                        <th>Subject</th>
+                                        <th>Priority</th>
+                                        <th>Sentiment</th>
+                                        <th>Intent</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for email in emails %}
+                                    <tr class="email-row" data-href="/history/{{ email.id }}" style="cursor:pointer;">
+                                        <td>{{ email.id }}</td>
+                                        <td>{{ email.sender }}</td>
+                                        <td>{{ email.subject[:40] }}{% if email.subject|length > 40 %}...{% endif %}</td>
+                                        <td><span class="badge badge-{{ email.priority | lower }}">{{ email.priority }}</span></td>
+                                        <td><span class="badge badge-{{ email.sentiment | lower }}">{{ email.sentiment }}</span></td>
+                                        <td><span class="badge badge-{{ email.intent | lower if email.intent | lower in ['inquiry','request','complaint','thank','meeting'] else 'info' }}">{{ email.intent }}</span></td>
+                                        <td>{{ email.created_at[:16] }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">&#128231;</div>
+                            <h3>No Emails Yet</h3>
+                            <p>Start by analyzing your first email</p>
+                            <a href="/analyze" class="btn btn-primary">Analyze Email</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

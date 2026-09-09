@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Stats - Admin Panel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>&#128737; Admin Panel</h2>
+                <small>AI Email Assistant</small>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard"><span class="nav-icon">&#127968;</span> Dashboard</a>
+                <a href="/admin/users"><span class="nav-icon">&#128101;</span> Users</a>
+                <a href="/admin/emails"><span class="nav-icon">&#128231;</span> Emails</a>
+                <a href="/admin/database" class="active"><span class="nav-icon">&#128451;</span> Database</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/logout"><span class="nav-icon">&#128682;</span> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <button class="menu-toggle">&#9776;</button>
+                <h2>Database Statistics</h2>
+                <div class="user-info">
+                    <span>{{ user.full_name }}</span>
+                    <div class="avatar">{{ user.full_name[0] | upper }}</div>
+                </div>
+            </div>
+
+            <div class="content fade-in">
+                <div class="stats-grid">
+                    <div class="stat-card info">
+                        <div class="stat-icon">&#128101;</div>
+                        <div class="stat-value">{{ total_users }}</div>
+                        <div class="stat-label">Regular Users</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon">&#128737;</div>
+                        <div class="stat-value">{{ total_admins }}</div>
+                        <div class="stat-label">Admin Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#128231;</div>
+                        <div class="stat-value">{{ total_emails }}</div>
+                        <div class="stat-label">Total Emails</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon">&#128451;</div>
+                        <div class="stat-value">{{ total_users + total_admins + total_emails }}</div>
+                        <div class="stat-label">Total Records</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="card-header"><h3>Priority Distribution</h3></div>
+                        <div class="card-body">
+                            {% for p, c in priorities.items() %}
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+                                <span class="badge badge-{{ p | lower }}">{{ p }}</span>
+                                <strong>{{ c }}</strong>
+                            </div>
+                            {% else %}
+                            <p style="color:var(--text-light); text-align:center; padding:20px;">No data</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Sentiment Distribution</h3></div>
+                        <div class="card-body">
+                            {% for s, c in sentiments.items() %}
+                            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+                                <span class="badge badge-{{ s | lower }}">{{ s }}</span>
+                                <strong>{{ c }}</strong>
+                            </div>
+                            {% else %}
+                            <p style="color:var(--text-light); text-align:center; padding:20px;">No data</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:20px;">
+                    <div class="card-header"><h3>Database Info</h3></div>
+                    <div class="card-body">
+                        <table>
+                            <tr>
+                                <td style="font-weight:600; width:200px;">Database Engine</td>
+                                <td>SQLite 3</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">Database File</td>
+                                <td>email_assistant.db</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">Total Tables</td>
+                                <td>2 (users, emails)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">User Records</td>
+                                <td>{{ total_users + total_admins }}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:600;">Email Records</td>
+                                <td>{{ total_emails }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

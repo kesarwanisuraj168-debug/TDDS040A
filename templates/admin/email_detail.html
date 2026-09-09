@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Detail - Admin Panel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>&#128737; Admin Panel</h2>
+                <small>AI Email Assistant</small>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard"><span class="nav-icon">&#127968;</span> Dashboard</a>
+                <a href="/admin/users"><span class="nav-icon">&#128101;</span> Users</a>
+                <a href="/admin/emails" class="active"><span class="nav-icon">&#128231;</span> Emails</a>
+                <a href="/admin/database"><span class="nav-icon">&#128451;</span> Database</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/logout"><span class="nav-icon">&#128682;</span> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <button class="menu-toggle">&#9776;</button>
+                <h2>Email Detail</h2>
+                <div class="user-info">
+                    <span>{{ user.full_name }}</span>
+                    <div class="avatar">{{ user.full_name[0] | upper }}</div>
+                </div>
+            </div>
+
+            <div class="content fade-in">
+                <a href="/admin/emails" style="display:inline-flex; align-items:center; gap:6px; margin-bottom:20px; color:var(--primary); font-weight:600; font-size:14px;">&#8592; Back to Emails</a>
+
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header">
+                        <h3>&#128231; Email Content</h3>
+                        <span style="font-size:12px; color:var(--text-light);">ID: {{ email.id }} | {{ email.created_at[:16] }}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" value="{{ email.sender }}" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" value="{{ email.subject }}" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Body</label>
+                            <textarea readonly style="min-height:100px;">{{ email.body }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header">
+                        <h3>&#128161; Analysis</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">Priority</div>
+                                <div class="result-value">
+                                    <span class="badge badge-{{ email.priority | lower }}">{{ email.priority }}</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Intent</div>
+                                <div class="result-value">
+                                    <span class="badge badge-{{ email.intent | lower if email.intent | lower in ['inquiry','request','complaint','thank','meeting'] else 'info' }}">{{ email.intent }}</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Sentiment</div>
+                                <div class="result-value">
+                                    <span class="badge badge-{{ email.sentiment | lower }}">{{ email.sentiment }}</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Keywords</div>
+                                <div class="result-value">
+                                    <div class="keywords-list">
+                                        {% if email.keywords %}
+                                        {% for kw in email.keywords %}
+                                        <span class="keyword-tag">{{ kw }}</span>
+                                        {% endfor %}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if email.auto_reply %}
+                <div class="card">
+                    <div class="card-header"><h3>&#128221; Auto Reply</h3></div>
+                    <div class="card-body">
+                        <div class="auto-reply-box">{{ email.auto_reply }}</div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

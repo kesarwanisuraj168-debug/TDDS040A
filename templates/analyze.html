@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Email - AI Email Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>&#9993; AI Email</h2>
+                <small>User Panel</small>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard"><span class="nav-icon">&#127968;</span> Dashboard</a>
+                <a href="/analyze" class="active"><span class="nav-icon">&#128269;</span> Analyze Email</a>
+                <a href="/history"><span class="nav-icon">&#128196;</span> Email History</a>
+                <a href="/profile"><span class="nav-icon">&#128100;</span> Profile</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/logout"><span class="nav-icon">&#128682;</span> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <button class="menu-toggle">&#9776;</button>
+                <h2>Analyze Email</h2>
+                <div class="user-info">
+                    <span>{{ user.full_name }}</span>
+                    <div class="avatar">{{ user.full_name[0] | upper }}</div>
+                </div>
+            </div>
+
+            <div class="content fade-in">
+                <div class="card analyze-form">
+                    <div class="card-header">
+                        <h3>&#128269; Email Analysis</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="/analyze" id="analyzeForm">
+                            <div class="form-group">
+                                <label>Sender Email</label>
+                                <input type="text" name="sender" required placeholder="e.g. john@company.com" value="{{ result.sender if result else '' }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <input type="text" name="subject" required placeholder="e.g. Urgent: Project Deadline" value="{{ result.subject if result else '' }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Body</label>
+                                <textarea name="body" required placeholder="Paste the email content here...">{{ result.body if result else '' }}</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width:auto;">&#128269; Analyze Email</button>
+                        </form>
+                    </div>
+                </div>
+
+                {% if result %}
+                <div class="card analyze-result fade-in" style="margin-top:30px;">
+                    <div class="card-header">
+                        <h3>&#128161; Analysis Results</h3>
+                        <span style="font-size:12px; color:var(--text-light);">Email #{{ result.email_id }}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="result-label">Priority</div>
+                                <div class="result-value">
+                                    <span class="badge badge-{{ result.priority | lower }}">{{ result.priority }}</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Intent</div>
+                                <div class="result-value">
+                                    <span class="badge badge-{{ result.intent | lower if result.intent | lower in ['inquiry','request','complaint','thank','meeting'] else 'info' }}">{{ result.intent }}</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Sentiment</div>
+                                <div class="result-value">
+                                    <span class="badge badge-{{ result.sentiment | lower }}">{{ result.sentiment }}</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Keywords</div>
+                                <div class="result-value">
+                                    <div class="keywords-list">
+                                        {% for kw in result.keywords %}
+                                        <span class="keyword-tag">{{ kw }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-bottom:12px;">&#128221; Auto-Generated Reply</h3>
+                        <div class="auto-reply-box">{{ result.auto_reply }}</div>
+
+                        <div style="margin-top:20px; display:flex; gap:12px;">
+                            <a href="/history/{{ result.email_id }}" class="btn btn-info btn-sm">View in History</a>
+                            <a href="/analyze" class="btn btn-outline btn-sm">Analyze Another</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Emails - Admin Panel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="sidebar-overlay"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>&#128737; Admin Panel</h2>
+                <small>AI Email Assistant</small>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard"><span class="nav-icon">&#127968;</span> Dashboard</a>
+                <a href="/admin/users"><span class="nav-icon">&#128101;</span> Users</a>
+                <a href="/admin/emails" class="active"><span class="nav-icon">&#128231;</span> Emails</a>
+                <a href="/admin/database"><span class="nav-icon">&#128451;</span> Database</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/logout"><span class="nav-icon">&#128682;</span> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <button class="menu-toggle">&#9776;</button>
+                <h2>All Emails</h2>
+                <div class="user-info">
+                    <span>{{ user.full_name }}</span>
+                    <div class="avatar">{{ user.full_name[0] | upper }}</div>
+                </div>
+            </div>
+
+            <div class="content fade-in">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Analyzed Emails ({{ emails | length }})</h3>
+                    </div>
+                    <div class="card-body">
+                        {% if emails %}
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>User</th>
+                                        <th>Sender</th>
+                                        <th>Subject</th>
+                                        <th>Priority</th>
+                                        <th>Sentiment</th>
+                                        <th>Intent</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for email in emails %}
+                                    <tr>
+                                        <td>{{ email.id }}</td>
+                                        <td>{{ email.username }}</td>
+                                        <td>{{ email.sender }}</td>
+                                        <td>{{ email.subject[:25] }}{% if email.subject|length > 25 %}...{% endif %}</td>
+                                        <td><span class="badge badge-{{ email.priority | lower }}">{{ email.priority }}</span></td>
+                                        <td><span class="badge badge-{{ email.sentiment | lower }}">{{ email.sentiment }}</span></td>
+                                        <td><span class="badge badge-{{ email.intent | lower if email.intent | lower in ['inquiry','request','complaint','thank','meeting'] else 'info' }}">{{ email.intent }}</span></td>
+                                        <td>{{ email.created_at[:10] }}</td>
+                                        <td>
+                                            <a href="/admin/emails/{{ email.id }}" class="btn btn-info btn-sm">View</a>
+                                            <form method="POST" action="/admin/emails/delete/{{ email.id }}" style="display:inline;" onsubmit="return confirm('Delete this email?');">
+                                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">&#128231;</div>
+                            <h3>No Emails</h3>
+                            <p>No emails have been analyzed yet</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
