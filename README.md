@@ -2,6 +2,8 @@
 
 A smart email analysis tool built with **FastAPI**, **SQLite**, **HTML/CSS/JavaScript**.
 
+Repository: TDDS040A
+
 ## Features
 
 ### User Panel
