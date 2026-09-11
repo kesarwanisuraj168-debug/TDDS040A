@@ -39,12 +39,18 @@ def init_db():
             priority TEXT,
             intent TEXT,
             sentiment TEXT,
+            is_spam TEXT DEFAULT 'Not Spam',
             keywords TEXT,
             auto_reply TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES users(id)
         )
     """)
+
+    cursor.execute("PRAGMA table_info(emails)")
+    columns = [row[1] for row in cursor.fetchall()]
+    if "is_spam" not in columns:
+        cursor.execute("ALTER TABLE emails ADD COLUMN is_spam TEXT DEFAULT 'Not Spam'")
 
     admin_password = pwd_context.hash("admin123")
     cursor.execute("""
@@ -111,13 +117,14 @@ def get_all_users():
 
 
 def save_email(user_id: int, sender: str, subject: str, body: str,
-               priority: str, intent: str, sentiment: str, keywords: str, auto_reply: str):
+               priority: str, intent: str, sentiment: str, is_spam: str,
+               keywords: str, auto_reply: str):
     conn = get_db()
     cursor = conn.cursor()
     cursor.execute("""
-        INSERT INTO emails (user_id, sender, subject, body, priority, intent, sentiment, keywords, auto_reply)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, (user_id, sender, subject, body, priority, intent, sentiment, keywords, auto_reply))
+        INSERT INTO emails (user_id, sender, subject, body, priority, intent, sentiment, is_spam, keywords, auto_reply)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (user_id, sender, subject, body, priority, intent, sentiment, is_spam, keywords, auto_reply))
     conn.commit()
     email_id = cursor.lastrowid
     conn.close()

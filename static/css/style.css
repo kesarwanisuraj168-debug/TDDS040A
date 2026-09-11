@@ -445,6 +445,8 @@ table tr:hover {
 .badge-positive { background: #f0fdf4; color: var(--success); }
 .badge-negative { background: #fef2f2; color: var(--danger); }
 .badge-neutral { background: #f1f5f9; color: var(--text-light); }
+.badge-spam { background: #fef2f2; color: #b91c1c; }
+.badge-not-spam { background: #f0fdf4; color: #15803d; }
 
 .badge-inquiry { background: #eff6ff; color: var(--info); }
 .badge-request { background: #faf5ff; color: #9333ea; }

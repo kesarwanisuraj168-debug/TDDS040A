@@ -65,6 +65,22 @@ def analyze_email_content(sender: str, subject: str, body: str) -> dict:
     subject_lower = subject.lower()
     combined = subject_lower + " " + body_lower
 
+    spam_patterns = [
+        "click here",
+        "claim your prize",
+        "winner",
+        "lottery",
+        "limited time offer",
+        "verify your account",
+        "urgent transfer",
+        "act now",
+        "guaranteed income",
+        "free gift card",
+        "bank account",
+        "click below"
+    ]
+    is_spam = "Spam" if any(pattern in combined for pattern in spam_patterns) else "Not Spam"
+
     urgent_words = ["urgent", "immediately", "asap", "critical", "emergency", "deadline", "overdue", "past due"]
     high_words = ["important", "priority", "required", "need", "must", "please respond"]
     low_words = ["fyi", "newsletter", "update", "information", "no reply"]
@@ -134,6 +150,7 @@ def analyze_email_content(sender: str, subject: str, body: str) -> dict:
         "priority": priority,
         "intent": intent,
         "sentiment": sentiment,
+        "is_spam": is_spam,
         "keywords": keywords
     }
 
@@ -331,7 +348,7 @@ async def analyze_email(request: Request, sender: str = Form(...), subject: str 
 
     email_id = db.save_email(
         user["id"], sender, subject, body,
-        analysis["priority"], analysis["intent"], analysis["sentiment"],
+        analysis["priority"], analysis["intent"], analysis["sentiment"], analysis.get("is_spam", "Not Spam"),
         json.dumps(analysis["keywords"]), auto_reply
     )
 

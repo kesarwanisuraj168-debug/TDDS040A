@@ -86,6 +86,12 @@
                                 </div>
                             </div>
                             <div class="result-item">
+                                <div class="result-label">Spam / Not Spam</div>
+                                <div class="result-value">
+                                    <span class="badge badge-{{ result.is_spam | lower | replace(' ', '-') }}">{{ result.is_spam }}</span>
+                                </div>
+                            </div>
+                            <div class="result-item">
                                 <div class="result-label">Keywords</div>
                                 <div class="result-value">
                                     <div class="keywords-list">

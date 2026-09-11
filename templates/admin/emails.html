@@ -53,6 +53,7 @@
                                         <th>Priority</th>
                                         <th>Sentiment</th>
                                         <th>Intent</th>
+                                        <th>Spam</th>
                                         <th>Date</th>
                                         <th>Actions</th>
                                     </tr>
@@ -67,6 +68,7 @@
                                         <td><span class="badge badge-{{ email.priority | lower }}">{{ email.priority }}</span></td>
                                         <td><span class="badge badge-{{ email.sentiment | lower }}">{{ email.sentiment }}</span></td>
                                         <td><span class="badge badge-{{ email.intent | lower if email.intent | lower in ['inquiry','request','complaint','thank','meeting'] else 'info' }}">{{ email.intent }}</span></td>
+                                        <td><span class="badge badge-{{ email.is_spam | lower | replace(' ', '-') }}">{{ email.is_spam }}</span></td>
                                         <td>{{ email.created_at[:10] }}</td>
                                         <td>
                                             <a href="/admin/emails/{{ email.id }}" class="btn btn-info btn-sm">View</a>
